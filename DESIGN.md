@@ -1,0 +1,58 @@
+---
+version: "alpha"
+name: "Books Radar"
+description: "Public book recommendation catalog using a warm research/editorial mode."
+mode: "research-desk"
+source: "../george-design-language/modes/research-desk.DESIGN.md"
+colors:
+  primary: "#176E45"
+  ink: "#141414"
+  muted: "#64615A"
+  page: "#E9E4DC"
+  paper: "#FBFAF6"
+  surface: "#FFFFFF"
+  line: "#D7D0C1"
+  clay: "#D94F30"
+  blue: "#1457FF"
+---
+
+# Books Radar Design Contract
+
+Books Radar should feel like a compact reading desk: personal, useful, and
+source-aware without becoming Goodreads.
+
+## First Screen
+
+The first viewport should show:
+
+- the Books Radar name and "read what compounds" promise
+- today's pick or a clear recommendation path
+- catalog search/filter access
+- request/install affordance without turning the page into marketing copy
+
+## Layout
+
+- Keep the catalog searchable and scannable.
+- Book detail pages should foreground why the book is worth attention, who it
+  is for, and one reading action.
+- Copyable markdown notes should be prominent but not visually louder than the
+  recommendation itself.
+
+## Typography And Color
+
+- Use warm paper, dark ink, and restrained green as the foundation.
+- Serif display type is allowed for editorial warmth.
+- Avoid beige monotony by using one secondary accent sparingly.
+
+## Do
+
+- Keep reading actions concrete.
+- Preserve the difference between public recommendations and private notes.
+- Make request and reading-guide paths visible.
+
+## Do Not
+
+- Add ratings, social graph, reading streaks, or review-site mechanics.
+- Make the page feel like a bookstore ad.
+- Hide generated-data warnings.
+- Let cards nest inside other cards.

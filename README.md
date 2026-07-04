@@ -9,6 +9,8 @@ graph, reading challenges, or heavy profile machinery.
 
 Live site: https://booksradar.snackoverflowgeorge.com
 
+Design contract: [DESIGN.md](DESIGN.md)
+
 ## What You Get
 
 - Searchable public shelf of books George recommends.

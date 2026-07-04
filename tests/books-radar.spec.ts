@@ -300,3 +300,17 @@ test.describe("Book detail pages", () => {
     expect(clipboard).toBe(book.markdown);
   });
 });
+
+test.describe("Books Radar feed pages", () => {
+  test("weekly feed page renders copyable markdown and receipts", async ({ page }) => {
+    await page.goto("/feeds/2026-06-27");
+
+    await expect(page).toHaveTitle("2026-06-27 | Books Radar");
+    await expect(
+      page.getByRole("heading", { name: "Books Radar Weekly Feed - 2026-06-27", level: 1 }),
+    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Copyable Feed Markdown", level: 2 })).toBeVisible();
+    await expect(page.locator(".markdown-recipe")).toContainText("## Featured Books");
+    await expect(page.getByRole("heading", { name: "Source Receipts", level: 2 })).toBeVisible();
+  });
+});

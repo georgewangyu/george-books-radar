@@ -1,6 +1,14 @@
 ---
 name: books-radar-reading-guide
 description: Use when creating a spoiler-aware Books Radar reading guide, world primer, chapter or section map, read-depth scale, session log, or skip/skim/full-read decision for a specific book.
+memory_tags:
+  - domain:books
+  - workflow:reading-guide
+  - skill_role:researcher
+  - repo_boundary:tools
+  - inputs:book-metadata
+  - outputs:reading-guide
+  - risk:low
 ---
 
 # Books Radar Reading Guide
