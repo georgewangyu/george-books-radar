@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { books, getTodaysBook } from "../lib/books";
-import { readingQueue } from "../lib/reading-queue";
+import { generalReadingQueue, sciFiReadingQueue } from "../lib/reading-queue";
 
 const detailPageSample = [
   "guns-germs-and-steel",
@@ -237,15 +237,12 @@ test.describe("Books Radar catalog", () => {
       "aria-selected",
       "true",
     );
-    await expect(page.locator(".queue-card")).toHaveCount(readingQueue.length);
+    await expect(page.locator(".queue-card")).toHaveCount(generalReadingQueue.length);
     await expect(page.locator(".sci-fi-card")).toHaveCount(0);
-    await expect(page.getByText("$100M Offers")).toBeVisible();
-    await expect(page.getByText("Permutation City")).toBeVisible();
+    await expect(page.getByText("How the World Really Works")).toBeVisible();
+    await expect(page.getByText("Permutation City")).toHaveCount(0);
 
     await page.getByRole("tab", { name: "Sci-fi" }).click();
-    const sciFiCount = books.filter(
-      (book) => book.shelf === "Science Fiction" || book.shelf === "Speculative Fiction",
-    ).length;
     await expect(page.getByRole("tab", { name: "Sci-fi" })).toHaveAttribute(
       "aria-selected",
       "true",
@@ -256,9 +253,9 @@ test.describe("Books Radar catalog", () => {
         level: 2,
       }),
     ).toBeVisible();
-    await expect(page.locator(".sci-fi-card")).toHaveCount(sciFiCount);
-    await expect(page.locator(".queue-card")).toHaveCount(0);
-    await expect(page.getByText("The Three-Body Problem")).toBeVisible();
+    await expect(page.locator(".sci-fi-card")).toHaveCount(0);
+    await expect(page.locator(".queue-card")).toHaveCount(sciFiReadingQueue.length);
+    await expect(page.getByText("Exhalation")).toBeVisible();
     await expect(
       page.getByLabel("Page navigation").getByRole("link", {
         exact: true,

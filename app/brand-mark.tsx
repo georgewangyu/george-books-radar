@@ -1,0 +1,14 @@
+export function BrandMark() {
+  return (
+    <svg className="mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+      <rect width="36" height="36" rx="8" fill="#171717" />
+      <path
+        d="M12 9h14v20l-3-2.1-3 2.1-3-2.1-3 2.1-2-1.4V9Z"
+        fill="#fbfaf7"
+      />
+      <rect x="16" y="14" width="8" height="2.5" fill="#7c5c42" />
+      <rect x="16" y="20" width="10" height="2" fill="#d6b95a" />
+      <circle cx="12" cy="11" r="4" fill="#d6b95a" />
+    </svg>
+  );
+}

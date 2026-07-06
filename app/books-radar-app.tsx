@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { BrandMark } from "./brand-mark";
 import type { Book } from "@/lib/books";
 import { getTodaysBook, shelves, statuses } from "@/lib/books";
 
@@ -310,7 +311,7 @@ export function BooksRadarApp({ books }: Props) {
     <main className="shell">
       <header className="topbar">
         <a className="brand" href="/">
-          <span className="mark">BR</span>
+          <BrandMark />
           <span>Books Radar</span>
         </a>
         <nav className="nav-pills" aria-label="Page navigation">

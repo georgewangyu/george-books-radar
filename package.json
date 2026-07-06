@@ -9,8 +9,10 @@
     "feed:weekly": "node scripts/create-weekly-feed.mjs",
     "start": "next start",
     "sync:books": "node scripts/sync-georgesbooks.mjs",
+    "sync:explore": "node scripts/sync-explore-queue.mjs",
     "sync:georgesbooks": "node scripts/sync-georgesbooks.mjs",
     "validate:books": "node scripts/sync-georgesbooks.mjs --check",
+    "validate:explore": "node scripts/sync-explore-queue.mjs --check",
     "typecheck": "tsc --noEmit",
     "test:ui": "playwright test"
   },

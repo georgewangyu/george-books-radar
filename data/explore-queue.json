@@ -1,0 +1,110 @@
+[
+  {
+    "id": "how-the-world-really-works",
+    "title": "How the World Really Works",
+    "author": "Vaclav Smil",
+    "tab": "general",
+    "lane": "Physical systems",
+    "reason": "The mechanism-first replacement for Chip War: energy, food, materials, environment, and future constraints before politics.",
+    "readFor": "Energy density, material substitution, food systems, infrastructure inertia, and claims that break when scale is made explicit."
+  },
+  {
+    "id": "range",
+    "title": "Range",
+    "author": "David Epstein",
+    "tab": "general",
+    "lane": "Learning strategy",
+    "reason": "The meta-book for the whole reading premise: breadth, transfer, wicked environments, and avoiding early overfitting.",
+    "readFor": "How to choose books, convert breadth into skill, and defend exploration without letting it become wandering."
+  },
+  {
+    "id": "source-code",
+    "title": "Source Code",
+    "author": "Bill Gates",
+    "tab": "general",
+    "lane": "Builder formation",
+    "reason": "A builder-origin study focused on access, family, school, early computing, competitiveness, and formation conditions.",
+    "readFor": "What conditions made technical obsession compound, and what does not transfer cleanly to another builder."
+  },
+  {
+    "id": "seeing-like-a-state",
+    "title": "Seeing Like a State",
+    "author": "James C. Scott",
+    "tab": "general",
+    "lane": "Institutions",
+    "reason": "A legibility book for understanding what breaks when central systems force messy local reality into administrable categories.",
+    "readFor": "Useful abstraction versus abstraction that destroys local knowledge."
+  },
+  {
+    "id": "the-dawn-of-everything",
+    "title": "The Dawn of Everything",
+    "author": "David Graeber and David Wengrow",
+    "tab": "general",
+    "lane": "History models",
+    "reason": "A counterweight to overly linear history models and a test of whether early societies were more politically experimental than standard progress stories imply.",
+    "readFor": "Where big causal history expands possibility, and where counter-stories become too clean."
+  },
+  {
+    "id": "the-power-broker",
+    "title": "The Power Broker",
+    "author": "Robert A. Caro",
+    "tab": "general",
+    "lane": "Power systems",
+    "reason": "A power-and-infrastructure biography to sample for unelected authority, institutional leverage, and the cost of getting things built.",
+    "readFor": "Power mechanics, urban infrastructure, authority without office, and human cost."
+  },
+  {
+    "id": "the-player-of-games",
+    "title": "The Player of Games",
+    "author": "Iain M. Banks",
+    "tab": "sci-fi",
+    "lane": "Post-scarcity institutions",
+    "reason": "A cleaner Culture entry point than Consider Phlebas for status, games, institutional competition, and AI-run civilization.",
+    "readFor": "How games expose incentives, hierarchy, legitimacy, and post-scarcity power."
+  },
+  {
+    "id": "exhalation",
+    "title": "Exhalation",
+    "author": "Ted Chiang",
+    "tab": "sci-fi",
+    "lane": "Moral speculation",
+    "reason": "A moral-texture counterweight to hard AI abstraction, turning technical premises into care, responsibility, memory, and dependency.",
+    "readFor": "Which speculative premises become relationship, regret, responsibility, or care."
+  },
+  {
+    "id": "diaspora",
+    "title": "Diaspora",
+    "author": "Greg Egan",
+    "tab": "sci-fi",
+    "lane": "Digital minds",
+    "reason": "A dense hard-SF stretch book for software-born personhood, embodiment, cosmology, and post-biological identity.",
+    "readFor": "Identity, uploaded minds, embodiment, simulation, and whether the conceptual payoff justifies the density."
+  },
+  {
+    "id": "a-fire-upon-the-deep",
+    "title": "A Fire Upon the Deep",
+    "author": "Vernor Vinge",
+    "tab": "sci-fi",
+    "lane": "Networked intelligence",
+    "reason": "A missing bridge for superintelligence, group minds, large-scale networks, and civilizational computation.",
+    "readFor": "Zones of intelligence, group-mind mechanics, and how scale changes cognition."
+  },
+  {
+    "id": "the-dispossessed",
+    "title": "The Dispossessed",
+    "author": "Ursula K. Le Guin",
+    "tab": "sci-fi",
+    "lane": "Political philosophy",
+    "reason": "A political-philosophy novel for testing freedom, ownership, scarcity, science, and institutional honesty.",
+    "readFor": "Whether alternative social arrangements stay honest under practical constraint."
+  },
+  {
+    "id": "parable-of-the-sower",
+    "title": "Parable of the Sower",
+    "author": "Octavia E. Butler",
+    "tab": "sci-fi",
+    "lane": "Social breakdown",
+    "reason": "Future sensemaking through climate stress, privatized insecurity, belief formation, adaptation, and institutional decay.",
+    "readFor": "How belief systems form under stress and how people adapt when normal institutions stop working."
+  }
+]

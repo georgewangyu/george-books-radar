@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BrandMark } from "@/app/brand-mark";
 import { books, getBookById } from "@/lib/books";
 import { CopyMarkdownButton } from "./copy-markdown-button";
 
@@ -39,7 +40,7 @@ export default async function BookPage({ params }: Props) {
     <main className="shell">
       <header className="topbar">
         <Link className="brand" href="/">
-          <span className="mark">BR</span>
+          <BrandMark />
           <span>Books Radar</span>
         </Link>
         <nav className="nav-pills" aria-label="Book page navigation">

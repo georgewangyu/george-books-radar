@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { books } from "@/lib/books";
-import { readingQueue } from "@/lib/reading-queue";
+import { BrandMark } from "@/app/brand-mark";
+import { generalReadingQueue, sciFiReadingQueue } from "@/lib/reading-queue";
 import { ExploreTabs } from "./explore-tabs";
 
 export const metadata: Metadata = {
@@ -14,15 +14,11 @@ export const metadata: Metadata = {
 };
 
 export default function QueuePage() {
-  const sciFiBooks = books.filter(
-    (book) => book.shelf === "Science Fiction" || book.shelf === "Speculative Fiction",
-  );
-
   return (
     <main className="shell">
       <header className="topbar">
         <Link className="brand" href="/">
-          <span className="mark">BR</span>
+          <BrandMark />
           <span>Books Radar</span>
         </Link>
         <nav className="nav-pills" aria-label="Page navigation">
@@ -46,11 +42,11 @@ export default function QueuePage() {
           </div>
           <p>
             Browse the next reading candidates by intent: general books for
-            business, positioning, and product judgment, or sci-fi for worldview
-            and future-model building.
+            physical systems, learning, institutions, and builder models, or
+            sci-fi for worldview and future-model building.
           </p>
         </div>
-        <ExploreTabs generalBooks={readingQueue} sciFiBooks={sciFiBooks} />
+        <ExploreTabs generalBooks={generalReadingQueue} sciFiBooks={sciFiReadingQueue} />
       </section>
     </main>
   );

@@ -160,6 +160,28 @@ npm run feed:weekly
 npm run --silent feed:latest
 ```
 
+The public Explore page is generated separately from the public-safe export
+block in:
+
+```text
+/private/path/book-source/reading-notes/exploration-queue.md
+```
+
+Sync it with:
+
+```sh
+npm run sync:explore
+```
+
+That writes:
+
+```text
+data/explore-queue.json
+```
+
+Do not put private session notes, screened-out judgments, Apple Books metadata,
+or rough strategy into the public export block.
+
 Feeds are written to:
 
 ```text
