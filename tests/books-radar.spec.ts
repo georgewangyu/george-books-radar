@@ -11,6 +11,14 @@ const detailPageSample = [
   .filter((book): book is (typeof books)[number] => Boolean(book));
 
 test.describe("Books Radar catalog", () => {
+  test("shared Radar switcher exposes the complete family", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".radar-switcher > summary").click();
+    const switcher = page.getByRole("navigation", { name: "Radar family" });
+    await expect(switcher.getByRole("link")).toHaveCount(7);
+    await expect(switcher.locator('a[aria-current="page"]')).toContainText("Books Radar");
+  });
+
   test("hero open note navigates to the full book page", async ({ page }) => {
     const todaysBook = getTodaysBook();
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { RadarFamilyNav } from "./radar-family-nav";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://booksradar.snackoverflowgeorge.com"),
@@ -29,7 +30,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <RadarFamilyNav current="Books Radar" />
+        {children}
+      </body>
     </html>
   );
 }

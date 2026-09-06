@@ -2,8 +2,8 @@
 version: "alpha"
 name: "Books Radar"
 description: "Public book recommendation catalog using a warm research/editorial mode."
-mode: "research-desk"
-source: "../george-design-language/modes/research-desk.DESIGN.md"
+mode: "tactile-reading-room"
+source: "../george-design-language/modes/radar-family.DESIGN.md"
 colors:
   primary: "#176E45"
   ink: "#141414"
@@ -17,6 +17,16 @@ colors:
 ---
 
 # Books Radar Design Contract
+
+## Family Direction
+
+Use the shared Radar family navigation, source/freshness grammar, responsive
+rules, and interaction states. Books Radar takes the **tactile reading room**
+mode: warm paper, clothbound book objects, a sparse library index, and evidence
+kept adjacent to each recommendation.
+
+Visual thesis: a sunlit personal reading table where books feel like physical
+objects worth opening, while the catalog remains a fast, quiet research tool.
 
 Books Radar should feel like a compact reading desk: personal, useful, and
 source-aware without becoming Goodreads.
@@ -43,6 +53,8 @@ The first viewport should show:
 - Use warm paper, dark ink, and restrained green as the foundation.
 - Serif display type is allowed for editorial warmth.
 - Avoid beige monotony by using one secondary accent sparingly.
+- Use generated clothbound covers as navigation objects; they are identity and
+  hierarchy, not decoration or imitations of publisher artwork.
 
 ## Do
 
@@ -56,3 +68,5 @@ The first viewport should show:
 - Make the page feel like a bookstore ad.
 - Hide generated-data warnings.
 - Let cards nest inside other cards.
+- Copy the reference site's exact layout, typography, or cover artwork.
+- Add fake ratings, streaks, or decorative shelf clutter.

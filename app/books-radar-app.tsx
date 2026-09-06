@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { CSSProperties, FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { BrandMark } from "./brand-mark";
 import type { Book } from "@/lib/books";
@@ -70,6 +70,46 @@ const leadLabels: Record<string, string> = {
   email: "Email",
   name: "Name",
 };
+
+const coverPalettes = [
+  ["#7b2f3c", "#f2c777", "#fff8ea"],
+  ["#203f35", "#e7b65f", "#f6f1df"],
+  ["#24466f", "#ef806d", "#f8f1df"],
+  ["#b84b36", "#f4d58f", "#fff9e9"],
+  ["#5c416f", "#d8a665", "#fbf4e7"],
+  ["#1d5661", "#e7bcb0", "#fff7e9"],
+] as const;
+
+function BookCover({
+  book,
+  index = 0,
+  size = "thumb",
+}: {
+  book: Book;
+  index?: number;
+  size?: "hero" | "stack" | "thumb" | "detail";
+}) {
+  const hash = [...book.id].reduce((total, character) => total + character.charCodeAt(0), 0);
+  const [cover, accent, paper] = coverPalettes[(hash + index) % coverPalettes.length];
+  const style = {
+    "--book-cover": cover,
+    "--book-accent": accent,
+    "--book-paper": paper,
+    "--stack-index": index,
+  } as CSSProperties;
+
+  return (
+    <span className={`book-object book-object--${size}`} style={style} aria-hidden="true">
+      <span className="book-spine" />
+      <span className="book-face">
+        <span className="book-ornament" />
+        <span className="book-face-shelf">{book.shelf}</span>
+        <strong>{book.title}</strong>
+        <small>{book.author}</small>
+      </span>
+    </span>
+  );
+}
 
 function statusRank(book: Book) {
   if (book.status === "featured") return 3;
@@ -205,6 +245,10 @@ export function BooksRadarApp({ books }: Props) {
     visibleBooks[0] ||
     sortedBooks[0] ||
     todaysBook;
+  const heroBooks = [
+    todaysBook,
+    ...books.filter((book) => book.id !== todaysBook.id).slice(0, 3),
+  ];
 
   useEffect(() => {
     setPage(1);
@@ -325,36 +369,53 @@ export function BooksRadarApp({ books }: Props) {
         </a>
       </header>
 
-      <section className="hero" aria-labelledby="page-title">
-        <div className="hero-copy-block">
-          <h1 id="page-title">Books Radar</h1>
-          <p className="hero-line">Read what compounds.</p>
-          <p className="hero-copy">
-            Daily and weekly book recommendations from George, without turning
-            reading into a social network.
+      <section className="reading-room-hero" aria-labelledby="page-title">
+        <div className="reading-room-copy">
+          <p className="reading-room-kicker">George&apos;s reading room · {books.length} books</p>
+          <h1 id="page-title"><span>Books</span> Radar</h1>
+          <p className="reading-room-dek">Read what compounds.</p>
+          <p className="reading-room-summary">
+            Daily and weekly book recommendations from George—for ideas that
+            change how you build, notice, and decide.
           </p>
-          <div className="creator-links-block">
-            <p className="creator-links-title">Created by George</p>
+          <div className="reading-room-actions">
+            <a className="primary" href="#catalog">Explore the library</a>
+            <a href="/queue">See what I&apos;m considering ↗</a>
+          </div>
+          <div className="reading-room-signoff">
+            <span>Created by George</span>
             <nav className="creator-links" aria-label="George links">
               {creatorLinks.map(([label, href]) => (
-                <a href={href} key={label}>
-                  {label}
-                </a>
+                <a href={href} key={label}>{label}</a>
               ))}
             </nav>
           </div>
         </div>
-        <aside className="hero-note" id="today">
-          <span>Today's pick</span>
-          <strong>{todaysBook.title}</strong>
-          <p>{todaysBook.summary}</p>
+
+        <div className="reading-room-stage" id="today">
+          <p className="stage-whisper" aria-hidden="true">the books<br />that stayed</p>
+          <div className="book-stack" aria-hidden="true">
+            {heroBooks.slice(1).map((book, index) => (
+              <BookCover book={book} index={index + 1} key={book.id} size="stack" />
+            ))}
+          </div>
           <Link
-            className="text-button"
+            aria-label={`Open ${todaysBook.title} note`}
+            className="featured-book-object"
             href={`/books/${todaysBook.id}`}
           >
-            Open note
+            <BookCover book={todaysBook} size="hero" />
           </Link>
-        </aside>
+          <article className="today-note">
+            <div className="today-note-meta">
+              <span>Today&apos;s pick</span>
+              <span>{todaysBook.year} · {todaysBook.shelf}</span>
+            </div>
+            <h2>{todaysBook.title}</h2>
+            <p>{todaysBook.summary}</p>
+            <Link href={`/books/${todaysBook.id}`}>Open note <span aria-hidden="true">↗</span></Link>
+          </article>
+        </div>
       </section>
 
       <section className="agent-setup" aria-labelledby="agent-setup-title">
@@ -531,7 +592,7 @@ export function BooksRadarApp({ books }: Props) {
             <div className="book-list-panel">
               <div className="book-table">
                 {visibleBooks.length > 0 ? (
-                  visibleBooks.map((book) => (
+                  visibleBooks.map((book, index) => (
                     <article
                       className={selectedBook.id === book.id ? "book-row selected" : "book-row"}
                       id={book.id}
@@ -539,6 +600,7 @@ export function BooksRadarApp({ books }: Props) {
                       onFocus={() => setSelectedId(book.id)}
                       onMouseEnter={() => setSelectedId(book.id)}
                     >
+                      <BookCover book={book} index={pageStart + index} size="thumb" />
                       <Link
                         className="book-row-main"
                         href={`/books/${book.id}`}
@@ -596,6 +658,7 @@ export function BooksRadarApp({ books }: Props) {
             </div>
 
             <aside className="book-detail" aria-label="Selected book detail">
+              <BookCover book={selectedBook} size="detail" />
               <div className="detail-heading">
                 <span>{selectedBook.status}</span>
                 <strong>{selectedBook.cadence}</strong>
