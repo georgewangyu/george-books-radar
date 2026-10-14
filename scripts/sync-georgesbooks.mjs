@@ -1,9 +1,9 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { resolveSource } from "./source-config.mjs";
 
 const root = process.cwd();
-const sourceDir =
-  process.env.GEORGESBOOKS_DIR || path.resolve(root, "..", "georgesbooks", "books");
+const sourceDir = resolveSource("booksDir", ["BOOKS_SOURCE_DIR", "GEORGESBOOKS_DIR"], root);
 const outputPath = path.join(root, "data", "books.json");
 const checkOnly = process.argv.includes("--check");
 

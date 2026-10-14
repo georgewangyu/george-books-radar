@@ -112,10 +112,10 @@ Open `http://localhost:4193`.
 
 ## Shelf Data
 
-Public-ready source notes live in the sibling private source repo:
+Public-ready source notes live in the configured private source directory:
 
 ```text
-/private/path/book-source/<book-id>.md
+<configured-books-source>/<book-id>.md
 ```
 
 Sync them into the public app data with:
@@ -151,7 +151,7 @@ Each book has:
 - copyable markdown note
 
 Do not edit generated book content by hand in `data/books.json`. Edit
-`georgesbooks/books/*.md`, then run:
+`<configured-books-source>/*.md`, then run:
 
 ```sh
 npm run validate:books
@@ -164,7 +164,7 @@ The public Explore page is generated separately from the public-safe export
 block in:
 
 ```text
-/private/path/book-source/reading-notes/exploration-queue.md
+<configured-explore-queue>
 ```
 
 Sync it with:
@@ -231,3 +231,12 @@ Books Radar adds `books-radar` and `source-repo:books-radar` labels so the
 shared queue remains triageable.
 
 Keep tokens server-side. Do not prefix them with `NEXT_PUBLIC_`.
+
+## Source configuration
+
+Set the appropriate source environment variable explicitly, or store local
+paths in `~/.config/books-radar/source.json` outside the public checkout. The importer fails before
+writing output if no source is configured; it never guesses a sibling repo.
+Keep source paths and private notes out of public commits.
+Use `BOOKS_SOURCE_DIR` and `BOOKS_EXPLORE_QUEUE`, or config fields `booksDir`
+and `exploreQueuePath`. Legacy environment aliases remain supported.

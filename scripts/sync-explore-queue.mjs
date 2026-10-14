@@ -1,10 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { resolveSource } from "./source-config.mjs";
 
 const root = process.cwd();
-const sourcePath =
-  process.env.GEORGESBOOKS_EXPLORE_QUEUE ||
-  path.resolve(root, "..", "georgesbooks", "reading-notes", "exploration-queue.md");
+const sourcePath = resolveSource("exploreQueuePath", ["BOOKS_EXPLORE_QUEUE", "GEORGESBOOKS_EXPLORE_QUEUE"], root);
 const outputPath = path.join(root, "data", "explore-queue.json");
 const checkOnly = process.argv.includes("--check");
 
