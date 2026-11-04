@@ -83,12 +83,6 @@ function listItems(text) {
     .filter(Boolean);
 }
 
-function fencedMarkdown(markdown) {
-  const block = section(markdown, "Books Radar Markdown");
-  const match = block.match(/```(?:md|markdown)?\n([\s\S]*?)\n```/i);
-  return match?.[1]?.trimEnd() || "";
-}
-
 function wrapMarkdownText(text, width = 88) {
   return paragraphs(text)
     .map((paragraph) => {
@@ -144,23 +138,6 @@ function validatePublicText(errors, label, text) {
       errors.push(`${label} contains ${patternLabel}`);
     }
   }
-}
-
-function buildFallbackMarkdown(fields, bestFor, nextStep) {
-  return `# ${fields.title}
-
-Author: ${fields.author}
-Shelf: ${fields.shelf}
-
-Why George recommends it:
-${firstParagraph(fields.rawMarkdown, "Why George Recommends It")}
-
-Best for:
-${bestFor.map((item) => `- ${item}`).join("\n")}
-
-Next step:
-${nextStep}
-`;
 }
 
 function buildPublicMarkdown(book) {

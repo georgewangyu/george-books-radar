@@ -174,14 +174,6 @@ h2 {
   border-radius: 22px 22px 0 0;
 }
 
-.hero-line {
-  margin-bottom: 12px;
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: clamp(25px, 3.4vw, 40px);
-  line-height: 1.08;
-}
-
 .hero-copy {
   max-width: 740px;
   margin-bottom: 0;
@@ -196,20 +188,6 @@ h2 {
 
 .hero-copy p:last-child {
   margin-bottom: 0;
-}
-
-.creator-links-block {
-  margin-top: 22px;
-}
-
-.creator-links-title {
-  margin: 0 0 9px;
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 820;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .creator-links {
@@ -233,14 +211,6 @@ h2 {
   border-color: var(--ink);
 }
 
-.hero-note {
-  align-self: end;
-  border-left: 2px solid var(--ink);
-  padding-left: 18px;
-  color: #3e3b35;
-}
-
-.hero-note span,
 .meta-line,
 .section-kicker,
 .rail-title,
@@ -255,19 +225,6 @@ h2 {
   font-weight: 820;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.hero-note strong {
-  display: block;
-  margin: 8px 0;
-  font-family: var(--serif);
-  font-size: 28px;
-  line-height: 1.08;
-}
-
-.hero-note p {
-  color: #4d4a44;
-  line-height: 1.5;
 }
 
 .agent-setup {
@@ -504,8 +461,7 @@ h2 {
   margin: 0 0 8px;
 }
 
-.queue-grid,
-.sci-fi-grid {
+.queue-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -604,10 +560,6 @@ h2 {
   border-right: 1px solid #dce2df;
   background: #f1f5f3;
   padding: 22px;
-}
-
-.rail-title.lower {
-  margin-top: 24px;
 }
 
 .rail-list {
@@ -1171,8 +1123,7 @@ h2 {
 
   .catalog-toolbar,
   .book-columns,
-  .queue-grid,
-  .sci-fi-grid {
+  .queue-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1231,13 +1182,6 @@ h2 {
 
   .hero {
     gap: 24px;
-  }
-
-  .hero-note {
-    border-left: 0;
-    border-top: 2px solid var(--ink);
-    padding-top: 16px;
-    padding-left: 0;
   }
 
   .setup-command code {
@@ -1420,12 +1364,9 @@ h2 {
 :root { --family-accent: #742f3b; --accent: #742f3b; --accent-soft: #f5e9e8; }
 body { background-color: #eee8dc; }
 .hero,
-.catalog-panel,
-.detail-panel,
 .agent-setup,
 .request-section,
-.book-page,
-.queue-shell {
+.book-page {
   box-shadow: none;
 }
 .hero { border-top: 4px solid var(--family-accent); }
