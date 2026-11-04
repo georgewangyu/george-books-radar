@@ -354,10 +354,10 @@ export function BooksRadarApp({ books }: Props) {
   return (
     <main className="shell">
       <header className="topbar">
-        <a className="brand" href="/">
+        <Link className="brand" href="/">
           <BrandMark />
           <span>Books Radar</span>
-        </a>
+        </Link>
         <nav className="nav-pills" aria-label="Page navigation">
           <a href="#catalog">Catalog</a>
           <a href="/queue">Explore</a>

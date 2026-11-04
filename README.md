@@ -204,10 +204,15 @@ feeds/YYYY/MM/YYYY-MM-DD.md
 ```sh
 npm run feed:weekly
 npm run --silent feed:latest
-npm run typecheck
+npm run check   # typecheck and lint
 npm run build
 npm run test:ui
 ```
+
+CI (`.github/workflows/ci.yml`) runs `npm run check` and `npm run build` on
+every push to `main` and on pull requests. `validate:books` and
+`validate:explore` are not in CI because they read the private books source
+outside this repo.
 
 `npm run test:ui` runs the Playwright suite against a production `next start`
 server. It covers search/filtering, selected detail previews, copy-to-clipboard,
