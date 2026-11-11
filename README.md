@@ -1,8 +1,8 @@
 # Books Radar
 
-Read what compounds.
+A little library. All you.
 
-Books Radar is a lightweight personal book recommendation catalog:
+Books Radar is a personal book collection space with a recommendation catalog:
 daily and weekly picks from George, a searchable shelf, copyable reading notes,
 and a small request queue. It is intentionally not Goodreads. No ratings, social
 graph, reading challenges, or heavy profile machinery.
@@ -20,6 +20,41 @@ Design contract: [DESIGN.md](DESIGN.md)
 - Agent skill for one-book daily or weekly recommendations.
 - Reading guide skill for spoiler-aware book maps and read-depth decisions.
 - Request form for suggestions, requests, and note improvements.
+
+
+## Personal collections
+
+The homepage and `/collections` let visitors create a named shelf from the
+public catalog, choose Oat, Sage, or Blush paper, reorder up to 12 books, edit,
+and save up to 30 collections in this browser. Sample shelves are explicitly
+labeled. The original catalog, recommendation requests, and skill installation
+remain at `/catalog`; public book detail and Explore routes are unchanged.
+
+No account or backend is required. Browser storage is local to this origin and
+is not a backup or cross-device sync. Storage errors are surfaced without
+replacing unreadable saved data. Share links carry a validated snapshot in the
+URL fragment: title, optional byline and description, ordered public book IDs,
+and theme. Anyone with a link can read it. Later edits require a new link;
+recipients use **Make it yours** to save a separate copy. Link previews are
+generic because fragments are not sent to the server. Local preview links work
+only on the machine serving the preview; deployment is a separate step.
+
+Covers are original typographic compositions, not publisher artwork. No private
+reading notes are imported into collections.
+
+Run the collection boundary checks with Node 22.18+:
+
+```sh
+npm run test:collections
+npm run typecheck
+npm run build
+```
+
+For browser proof where Playwright is prohibited, use the existing browser to
+create a shelf, reorder/remove books, save, reload, edit, copy a share link and
+open it in another tab. Check narrow-screen layouts and keyboard navigation.
+The existing catalog test source targets `/catalog`; it must only be run in
+an environment where its browser runner is authorized.
 
 ## Quick Start
 

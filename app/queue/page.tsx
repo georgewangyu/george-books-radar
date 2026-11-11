@@ -22,14 +22,14 @@ export default function QueuePage() {
           <span>Books Radar</span>
         </Link>
         <nav className="nav-pills" aria-label="Page navigation">
-          <Link href="/#catalog">Catalog</Link>
+          <Link href="/catalog#catalog">Catalog</Link>
           <Link className="active" href="/queue">
             Explore
           </Link>
-          <Link href="/#today">Today</Link>
-          <Link href="/#request">Request</Link>
+          <Link href="/catalog#today">Today</Link>
+          <Link href="/catalog#request">Request</Link>
         </nav>
-        <Link className="primary nav-submit" href="/#request">
+        <Link className="primary nav-submit" href="/catalog#request">
           Request a recommendation
         </Link>
       </header>

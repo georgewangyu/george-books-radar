@@ -70,3 +70,19 @@ The first viewport should show:
 - Let cards nest inside other cards.
 - Copy the reference site's exact layout, typography, or cover artwork.
 - Add fake ratings, streaks, or decorative shelf clutter.
+
+
+## Collection experience
+
+The homepage is now a personal collection space. Keep the recommendation
+catalog at `/catalog`. A centered literary headline and five original book
+objects establish the reading-room mood; the editor uses a quieter two-column
+layout, stacked on mobile. Oat paper, olive ink accents, and restrained clay
+annotations sit alongside Sage and Blush collection themes. Sample collections
+must be labeled as samples, never presented as other users' activity.
+
+Visitors can make, order, save, edit and share a small shelf without an account.
+Keep local-save and snapshot-sharing boundaries explicit. Cover hover lift and
+paper metadata captions are the motion budget; honor reduced motion. Preserve
+native controls, visible focus, and touch-accessible actions. No social graph,
+ratings, invented activity, paid artwork, or private note exports.

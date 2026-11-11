@@ -361,6 +361,7 @@ export function BooksRadarApp({ books }: Props) {
           <span>Books Radar</span>
         </Link>
         <nav className="nav-pills" aria-label="Page navigation">
+          <a href="/collections">Collections</a>
           <a href="#catalog">Catalog</a>
           <a href="/queue">Explore</a>
           <a href="#today">Today</a>

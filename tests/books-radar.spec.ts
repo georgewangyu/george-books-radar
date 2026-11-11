@@ -12,7 +12,7 @@ const detailPageSample = [
 
 test.describe("Books Radar catalog", () => {
   test("shared Radar switcher exposes the complete family", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/catalog");
     await page.locator(".radar-switcher > summary").click();
     const switcher = page.getByRole("navigation", { name: "Radar family" });
     await expect(switcher.getByRole("link")).toHaveCount(7);
@@ -22,7 +22,7 @@ test.describe("Books Radar catalog", () => {
   test("hero open note navigates to the full book page", async ({ page }) => {
     const todaysBook = getTodaysBook();
 
-    await page.goto("/");
+    await page.goto("/catalog");
 
     await page.getByRole("link", { name: "Open note" }).click();
     await expect(page).toHaveURL(new RegExp(`/books/${todaysBook.id}$`));
@@ -30,9 +30,9 @@ test.describe("Books Radar catalog", () => {
   });
 
   test("catalog controls, selected detail, and book links work", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/catalog");
 
-    await expect(page).toHaveTitle("Books Radar");
+    await expect(page).toHaveTitle("The library · Books Radar");
     await expect(
       page.getByRole("heading", { name: "Books Radar", level: 1 }),
     ).toBeVisible();
@@ -89,7 +89,7 @@ test.describe("Books Radar catalog", () => {
   });
 
   test("pagination moves through the shelf and resets for search", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/catalog");
 
     await expect(page.getByText(`Page 1 of ${Math.ceil(books.length / 12)}`)).toBeVisible();
     await expect(page.getByText("showing 1-12")).toBeVisible();
@@ -111,7 +111,7 @@ test.describe("Books Radar catalog", () => {
   });
 
   test("sort modes reorder the shelf", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/catalog");
 
     const defaultFirstRow = await page.locator(".book-row").first().textContent();
 
@@ -127,7 +127,7 @@ test.describe("Books Radar catalog", () => {
 
   test("copy buttons write book markdown", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await page.goto("/");
+    await page.goto("/catalog");
 
     await page.getByRole("button", { name: "Copy note" }).first().click();
     await expect(page.getByRole("button", { name: "Copied" }).first()).toBeVisible();
@@ -146,7 +146,7 @@ test.describe("Books Radar catalog", () => {
         body: JSON.stringify({ ok: true }),
       });
     });
-    await page.goto("/");
+    await page.goto("/catalog");
 
     await page.getByLabel("Name").fill("George Test");
     await page.getByLabel("Email").fill("george@example.com");
@@ -200,7 +200,7 @@ test.describe("Books Radar catalog", () => {
       });
     });
 
-    await page.goto("/");
+    await page.goto("/catalog");
     await page.getByRole("link", { name: "Request a recommendation" }).first().click();
     await page.getByLabel("Book title").fill("The Information");
     await page
@@ -218,7 +218,7 @@ test.describe("Books Radar catalog", () => {
 
   test("mobile layout has no horizontal overflow", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 900 });
-    await page.goto("/");
+    await page.goto("/catalog");
 
     const metrics = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,

@@ -16,8 +16,9 @@
     "typecheck": "tsc --noEmit",
     "test:ui": "playwright test",
     "lint": "eslint .",
-    "check": "npm run typecheck && npm run lint && npm run test:unit",
-    "test:unit": "vitest run && node scripts/test-source-config.mjs"
+    "check": "npm run typecheck && npm run lint && npm run test:unit && npm run test:collections",
+    "test:unit": "vitest run && node scripts/test-source-config.mjs",
+    "test:collections": "node --test scripts/test-collections.mjs"
   },
   "dependencies": {
     "next": "^15.5.29",

@@ -1,6 +1,6 @@
-import { BooksRadarApp } from "./books-radar-app";
+import { CollectionsApp } from "./collections/collections-app";
 import { books } from "@/lib/books";
 
 export default function Home() {
-  return <BooksRadarApp books={books} />;
+  return <CollectionsApp books={books.filter((book) => book.status !== "draft")} />;
 }
